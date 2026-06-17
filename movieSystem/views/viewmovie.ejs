@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎬 Deesa Hub</h2>
+
+    <ul>
+        <li><a href="/">Add Movie</a></li>
+        <li><a href="/view-movie">View Movies</a></li>
+    </ul>
+</div>
+
+<div class="main-content">
+
+    <header class="header">
+        <h1>Movie List</h1>
+        <p>Manage all movies in the theater</p>
+    </header>
+<a href="/" class="add-btn">
+    + Add New Movie
+</a>
+
+<div class="movie-list">
+
+<% movies.forEach(movie => { %>
+
+<div class="movie-card">
+
+    <img
+        src="/uploads/<%= movie.poster %>"
+        alt="<%= movie.title %>"
+    >
+
+    <div class="movie-info">
+
+        <h2><%= movie.title %></h2>
+
+        <p>
+            <strong>Price:</strong>
+            ₹<%= movie.price %>
+        </p>
+
+        <p>
+            <strong>Release Date:</strong>
+            <%= new Date(movie.releaseDate).toLocaleDateString('en-GB') %>
+        </p>
+
+        <div class="action-buttons">
+
+    <a href="/edit-movie/<%= movie._id %>" class="edit-btn">
+        Edit
+    </a>
+
+    <a href="/delete-movie/<%= movie._id %>" class="delete-btn">
+        Delete
+    </a>
+
+</div>
+    </div>
+
+</div>
+
+<% }) %>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Movie</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🎬 Deesa HUb</h2>
+
+    <ul>
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/add-movie">Add Movie</a></li>
+        <li><a href="/view-movie">View Movies</a></li>
+    </ul>
+</div>
+
+<div class="main-content">
+
+    <header class="header">
+        <h1>Edit Movie</h1>
+        <p>Update movie information and poster</p>
+    </header>
+
+    <div class="form-container">
+
+        <form
+            action="/update-movie/<%= movie._id %>"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <div class="form-group">
+                <label>Movie Title</label>
+                <input
+                    type="text"
+                    name="title"
+                    value="<%= movie.title %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Price</label>
+                <input
+                    type="number"
+                    name="price"
+                    value="<%= movie.price %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Release Date</label>
+                <input
+                    type="date"
+                    name="releaseDate"
+                    value="<%= movie.releaseDate.toISOString().split('T')[0] %>"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Current Poster</label>
+
+                <div class="poster-preview">
+                    <img
+                        src="/uploads/<%= movie.poster %>"
+                        alt="<%= movie.title %>" width="200"
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Upload New Poster</label>
+                <input
+                    type="file"
+                    name="poster"
+                    accept="image/*"
+                >
+            </div>
+
+            <button type="submit">
+                Update Movie
+            </button>
+
+            <a href="/view-movie" class="back-btn">
+                Back to Movies
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

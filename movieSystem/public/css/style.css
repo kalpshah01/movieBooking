@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#111111;
+    min-height:100vh;
+    display:flex;
+    color:#ffffff;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width:260px;
+    height:100vh;
+    background:#000000;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:25px;
+    border-right:2px solid #d4af37;
+}
+
+.sidebar h2{
+    color:#d4af37;
+    text-align:center;
+    margin-bottom:40px;
+    font-size:28px;
+    font-weight:700;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    margin-bottom:15px;
+}
+
+.sidebar ul li a{
+    display:block;
+    text-decoration:none;
+    color:#ffffff;
+    padding:12px 15px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.sidebar ul li a:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+    margin-left:260px;
+    width:100%;
+    padding:30px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #d4af37;
+    box-shadow:0 0 15px rgba(212,175,55,.2);
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:#d4af37;
+    margin-bottom:5px;
+}
+
+.header p{
+    color:#cccccc;
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.form-container{
+    background:#1a1a1a;
+    padding:30px;
+    border-radius:15px;
+    border:1px solid #d4af37;
+    box-shadow:0 0 15px rgba(212,175,55,.15);
+    max-width:750px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#d4af37;
+    font-weight:600;
+}
+
+.form-group input{
+    width:100%;
+    padding:12px;
+    background:#111111;
+    color:white;
+    border:1px solid #555;
+    border-radius:8px;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#d4af37;
+    box-shadow:0 0 10px rgba(212,175,55,.4);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+    background:#d4af37;
+    color:#000;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+button:hover{
+    background:#f4d03f;
+}
+
+/* =========================
+   ADD MOVIE BUTTON
+========================= */
+
+.add-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#d4af37;
+    color:#000;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:600;
+    margin-bottom:25px;
+}
+
+.add-btn:hover{
+    background:#f4d03f;
+}
+
+/* =========================
+   MOVIE LIST
+========================= */
+
+.movie-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+/* =========================
+   MOVIE CARD
+========================= */
+
+.movie-card{
+    width:320px;
+    background:#1a1a1a;
+    border:2px solid #d4af37;
+    border-radius:15px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 0 15px rgba(212,175,55,.15);
+}
+
+.movie-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 25px rgba(212,175,55,.4);
+}
+
+.movie-card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.movie-info{
+    padding:20px;
+}
+
+.movie-info h2{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+.movie-info p{
+    color:#e5e5e5;
+    margin-bottom:8px;
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.edit-btn{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    background:#d4af37;
+    color:#000;
+    padding:10px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.edit-btn:hover{
+    background:#f4d03f;
+}
+
+.delete-btn{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    background:#8b0000;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.delete-btn:hover{
+    background:#b22222;
+}
+
+/* =========================
+   POSTER PREVIEW
+========================= */
+
+.poster-preview img{
+    width:220px;
+    border-radius:12px;
+    border:2px solid #d4af37;
+}
+
+/* =========================
+   VIEW MOVIES BUTTON
+========================= */
+
+.view-btn{
+    display:inline-block;
+    margin-top:20px;
+    text-decoration:none;
+    background:#d4af37;
+    color:#000;
+    padding:12px 20px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.view-btn:hover{
+    background:#f4d03f;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .sidebar{
+        width:80px;
+        padding:10px;
+    }
+
+    .sidebar h2{
+        font-size:14px;
+    }
+
+    .main-content{
+        margin-left:80px;
+        padding:15px;
+    }
+
+    .movie-card{
+        width:100%;
+    }
+}
